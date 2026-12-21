@@ -52,7 +52,7 @@ for repo in inputs.repos:
     try:
         repository_ids.append(
             next(
-                r
+                r["id"]
                 for r in gm_repos
                 if r["fullName"] == repo and r["status"] in ["syncing", "synced"]
             )
@@ -62,7 +62,6 @@ for repo in inputs.repos:
             f"No repository named {repo} is being synced by the Gitea Mirror instances at {inputs.url}"
         )
 
-hachitool.notice(str(repository_ids))
 client.post("/job/sync-repo", json={"repositoryIds": repository_ids}).raise_for_status()
 
 if inputs.wait_until_finished:
