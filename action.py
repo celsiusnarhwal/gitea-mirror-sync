@@ -5,7 +5,7 @@ import hachitool
 import httpx2 as httpx
 import tenacity
 from pydantic import BeforeValidator, HttpUrl, SecretStr
-from pydantic_settings import BaseSettings, SettingsConfigDict, NoDecode
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 from tenacity import retry
 
 Duration = t.Annotated[
