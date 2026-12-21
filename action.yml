@@ -34,3 +34,4 @@ runs:
     - name: Run Action Script
       shell: bash
       run: uv run ${{ github.action_path }}/action.py
+      env: ${{ inputs }}
