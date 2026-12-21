@@ -1,0 +1,36 @@
+name: Gitea Mirror Sync
+description: Sync your repositories with Gitea Mirror
+
+inputs:
+  url:
+    description: The URL of your Gitea Mirror instance.
+    required: true
+  token:
+    description: A full-access API token for your Gitea Mirror instance.
+    required: true
+  repos:
+    description: A multiline string of repository names (in the format owner/repo) that you want to sync.
+    required: false
+    default: ${{ github.repository }}
+  wait-until-finished:
+    description: Whether the action should wait for repositories to finish syncing.
+    required: false
+    default: "false"
+  timeout:
+    description: How long the action should wait for syncing to finish before timing out. No effect if `wait-until-finished` is `false`.
+    required: false
+    default: 5m
+  poll:
+    description: How often the action should poll Gitea Mirror to check whether repositories have finished syncing. No effect if `wait-until-finished` is `false`.
+    required: false
+    default: 1s
+
+runs:
+  using: composite
+  steps:
+    - name: Set Up uv
+      uses: astral-sh/setup-uv@v10.4.2
+
+    - name: Run Action Script
+      shell: bash
+      run: uv run ${{ github.action_path }}/action.py

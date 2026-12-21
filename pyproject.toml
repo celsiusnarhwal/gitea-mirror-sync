@@ -1,0 +1,22 @@
+[project]
+name = "gitea-mirror-sync"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "celsius narhwal", email = "hello@celsiusnarhwal.dev" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "durationpy>=0.12",
+    "hachitool>=1.0.2",
+    "httpx2>=2.18.1",
+    "humanize>=4.17.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "tenacity>=9.2.1",
+]
+
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
