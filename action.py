@@ -5,7 +5,7 @@ import hachitool
 import httpx2 as httpx
 import tenacity
 from pydantic import BeforeValidator, HttpUrl, SecretStr
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, SettingsConfigDict, NoDecode
 from tenacity import retry
 
 Duration = t.Annotated[
@@ -18,7 +18,7 @@ class Inputs(BaseSettings):
 
     url: HttpUrl
     token: SecretStr
-    repos: t.Annotated[list[str], BeforeValidator(lambda v: v.split())]
+    repos: t.Annotated[list[str], BeforeValidator(lambda v: v.split()), NoDecode]
     wait_until_finished: bool = False
     timeout: Duration = "5m"  # ty: ignore[invalid-assignment]
     poll: Duration = "1s"  # ty: ignore[invalid-assignment]
